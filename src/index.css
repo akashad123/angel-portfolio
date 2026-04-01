@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700,800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg: var(--bg-primary);
+  --color-primary: var(--text-primary);
+  --color-accent: var(--accent-primary);
+  --color-secondary: var(--accent-secondary);
+  --color-muted: var(--muted);
+  --font-sans: 'General Sans', 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+}
+
+:root {
+  --bg-primary: #0B1A2A;
+  --text-primary: #E6F1FF;
+  --accent-primary: #22D3EE;
+  --accent-secondary: #38BDF8;
+  --muted: #94A3B8;
+  --grid-color: rgba(255,255,255,0.04);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+  overflow-x: hidden;
+  margin: 0;
+  font-family: var(--font-sans);
+  cursor: none;
+}
+
+@keyframes grain-flicker {
+  0%   { opacity: 0.04; transform: translate(0, 0); }
+  25%  { opacity: 0.045; transform: translate(-1%, 1%); }
+  50%  { opacity: 0.035; transform: translate(1%, -1%); }
+  75%  { opacity: 0.045; transform: translate(-1%, -1%); }
+  100% { opacity: 0.04; transform: translate(1%, 1%); }
+}
+
+.animate-grain {
+  animation: grain-flicker 0.4s infinite steps(2);
+}
